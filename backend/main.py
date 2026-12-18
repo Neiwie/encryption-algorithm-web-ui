@@ -72,6 +72,7 @@ def decrypt_text(key, text):
 @app.post("/encrypt")
 def encrypt (req: EncryptRequest):
     try:
+        
         encrypted, key = encrypt_text(req.text)
     except UnicodeEncodeError:
         raise HTTPException(400, "Not Supported Characters in the Text")
